@@ -1,6 +1,6 @@
 """Musiques maison WOD Genius, une ambiance par Reel (libres de droits, synthétisées ici).
 Usage : python3 music.py <style> sortie.wav [duree]
-Styles : lofi (88 BPM, RPE), house (120 BPM, Hollow), synthwave, trap, boombap, phonk, phonk118, garage (126 BPM). La boucle électro 128 BPM (Fran) est dans loop.py.
+Styles : lofi (88 BPM, RPE), house (120 BPM, Hollow), synthwave, trap, boombap, phonk, phonk118, garage (126 BPM), plus les variantes house122, synthwave104, phonk112, garage122. La boucle électro 128 BPM (Fran) est dans loop.py.
 """
 import sys, wave
 import numpy as np
@@ -334,12 +334,13 @@ def phonk118(path, dur, cue=3.6, drop=15.2):
     return phonk(path, dur, cue, drop, bpm=118, tr=2)
 
 # ---------------------------------------------------------------- UK garage 2-step (ajouté le 21 nov. 2026)
-def garage(path, dur, cue=3.4):
-    """UK garage « 2-step », 126 BPM, si bémol mineur : grosse caisse décalée, shuffle, basse sub, accords d'orgue hachés."""
-    beat, bar, pre, m, nb = _grid(dur, 126, cue)
+def garage(path, dur, cue=3.4, bpm=126, tr=0):
+    """UK garage « 2-step », 126 BPM, si bémol mineur : grosse caisse décalée, shuffle, basse sub, accords d'orgue hachés.
+    bpm et tr (transposition en demi-tons) permettent une variante."""
+    beat, bar, pre, m, nb = _grid(dur, bpm, cue)
     s16 = beat / 4; sw = s16 * 0.22                       # shuffle sur les doubles-croches paires
-    chords = [[-11, -8, -4, 1], [-16, -13, -9, -4], [-9, -6, -2, 3], [-13, -9, -6, -1]]   # Sibm7, Solb, Réb, Lab (registre médium)
-    roots = [note(-35), note(-40), note(-32), note(-37)]
+    chords = [[n + tr for n in c] for c in [[-11, -8, -4, 1], [-16, -13, -9, -4], [-9, -6, -2, 3], [-13, -9, -6, -1]]]   # Sibm7, Solb, Réb, Lab (registre médium)
+    roots = [note(-35 + tr), note(-40 + tr), note(-32 + tr), note(-37 + tr)]
     kick_steps = [0, 10]                                  # 2-step : 1er temps puis contretemps du 3e
     for b in range(nb):
         t0 = b * bar - pre; c = b % 4; full = t0 >= cue - 0.01
@@ -364,7 +365,7 @@ def garage(path, dur, cue=3.4):
             x = np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(fr) / SR)) * np.minimum(1, tb / 0.004) * np.minimum(1, (d - tb) / 0.02)
             m.add(x, t0 + st * s16, 0.45)
     delay(m, beat * 0.75, 0.3, 0.18)
-    m.render(path, 1.0); return 126
+    m.render(path, 1.0); return bpm
 
 def house122(path, dur, cue=3.8, cta=15.8):
     """Variante house : 122 BPM, fa dièse mineur (Reel 30)."""
@@ -374,7 +375,15 @@ def synthwave104(path, dur, cue=3.8):
     """Variante synthwave : 104 BPM, do mineur (Reel 31)."""
     return synthwave(path, dur, cue, bpm=104, tr=3)
 
-STYLES = {'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'phonk': phonk, 'phonk118': phonk118, 'garage': garage}
+def phonk112(path, dur, cue=3.6, drop=18.2):
+    """Variante phonk : 112 BPM, mi bémol mineur, drop sur l'écran final (Reel 32)."""
+    return phonk(path, dur, cue, drop, bpm=112, tr=-2)
+
+def garage122(path, dur, cue=3.8):
+    """Variante UK garage : 122 BPM, ré bémol mineur (Reel 35)."""
+    return garage(path, dur, cue, bpm=122, tr=3)
+
+STYLES = {'phonk112': phonk112, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'phonk': phonk, 'phonk118': phonk118, 'garage': garage}
 if __name__ == '__main__':
     style, out = sys.argv[1], sys.argv[2]
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else 13.5

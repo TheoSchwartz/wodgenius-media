@@ -72,6 +72,10 @@ function frame(t){
     const p = ease((t - +e.dataset.t0) / 0.6);
     e.style.transform = `scaleY(${p.toFixed(3)})`;
   }
+  for (const e of document.querySelectorAll('.lin')){
+    const p = Math.min(Math.max((t - +e.dataset.t0) / (+e.dataset.t1 - +e.dataset.t0), 0), 1);
+    e.style.transform = `scaleX(${p.toFixed(4)})`;
+  }
   for (const e of document.querySelectorAll('.grow')){
     const p = ease((t - +e.dataset.t0) / 0.6);
     e.style.transform = `scaleX(${p.toFixed(3)})`;
@@ -599,7 +603,88 @@ def mythes_2():
     e.append(A(21.1, None, 760, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>juge sa séance à la sueur</p>'))
     return ''.join(e), 23.0, []
 
-REELS = {'27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
+# ---------------- Lot du 16 au 22 décembre ----------------
+def accro_box():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Vie de box · Le test</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px"><span class="ch">5 signes</span><br>que la box<br>t\'a eu</h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Compte tes points.</p>'))
+    signes = ['Tu lances la cuisson des pâtes avec «&nbsp;3, 2, 1, go&nbsp;»',
+              'Tu montes les escaliers en comptant tes reps',
+              'Chaque banc public te semble parfait pour des box jumps',
+              'Tu choisis tes vacances selon la box du coin',
+              'Tu connais ton temps sur Fran, pas ton code de carte']
+    for k, txt in enumerate(signes):
+        t0 = 3.8 + k * 2.9; t1 = t0 + 2.8
+        e.append(A(t0, t1, 260, f'<p class="hero" style="font-size:200px;line-height:210px">{k+1}</p>'))
+        e.append(A(t0 + 0.3, t1, 520, f'<p class="b" style="font-size:78px;line-height:98px;font-weight:600">{txt}</p>'))
+    e.append(A(18.4, None, 300, '<h2 class="tc">Ton score<br>sur 5 ?</h2>'))
+    e.append(A(18.8, None, 740, '<p class="b">5/5 : on ne peut plus rien pour toi.</p>'))
+    e.append(A(19.4, None, 960, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme<br>le plus accro</p>'))
+    return ''.join(e), 22.0, []
+
+def tu_preferes():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Tu préfères ?</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px"><span class="ch">4 choix</span><br>impossibles<br>en box</h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Réponds vite. Pas de joker.</p>'))
+    duels = [('50 burpees', '50 thrusters'), ('2 km de rameur', '2 km de course'),
+             ('EMOM 20 min', 'AMRAP 20 min'), ('Un WOD de 4 min', 'Un WOD de 40 min')]
+    for k, (a, b) in enumerate(duels):
+        t0 = 3.8 + k * 4.0; t1 = t0 + 3.9
+        e.append(A(t0, t1, 260, f'<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">CHOIX {k+1}/4</p>'))
+        e.append(A(t0 + 0.2, t1, 380, f'<div class="card2"><p class="mono ch" style="margin:0;font-size:44px;font-weight:700">A</p><p class="ts" style="font-size:96px;line-height:116px;margin-top:4px">{a}</p></div>'))
+        e.append(A(t0 + 0.7, t1, 690, '<p class="mono muted" style="font-size:56px;font-weight:700;margin:0;text-align:center">ou</p>'))
+        e.append(A(t0 + 1.2, t1, 800, f'<div class="card2"><p class="mono ch" style="margin:0;font-size:44px;font-weight:700">B</p><p class="ts" style="font-size:96px;line-height:116px;margin-top:4px">{b}</p></div>'))
+    e.append(A(20.0, None, 300, '<h2 class="tc">Tes 4<br>réponses ?</h2>'))
+    e.append(A(20.4, None, 740, '<p class="b">En commentaire : A, B, B, A…</p>'))
+    e.append(A(20.9, None, 940, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme :<br>il répondra l\'inverse.</p>'))
+    return ''.join(e), 23.4, []
+
+def rameur_500():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Défi · Rameur</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:170px;line-height:196px"><span class="ch">500 m</span><br>sous 2<br>minutes ?</h1>'))
+    e.append(A(H0, 3.6, 1020, '<p class="b muted" style="font-size:56px;line-height:72px">Le test le plus simple de la box.</p>'))
+    e.append(A(3.8, 9.6, 260, '<h2 class="ts">Les règles</h2>'))
+    rules = [('1', '500 m au rameur, départ arrêté'), ('2', 'Le chrono part au premier coup de rame'), ('3', 'Ton score : ton temps')]
+    for k, (l, txt) in enumerate(rules):
+        e.append(A(4.2 + k * 0.7, 9.6, 440 + k * 190, f'<div class="step2"><span class="mono ch" style="font-size:56px;font-weight:700;width:80px;flex:none">{l}</span><span class="b">{txt}</span></div>'))
+    # chrono en accéléré : 2:00 pour 500 m
+    e.append(A(9.8, 15.8, 260, '<p class="mono muted" style="font-size:36px;font-weight:700;margin:0">L\'OBJECTIF · EN ACCÉLÉRÉ</p>'))
+    e.append(A(9.8, 15.8, 340, '<p class="hero" style="font-size:240px;line-height:250px"><span class="cnt" data-from="0" data-to="120" data-t0="10.2" data-t1="13.6" data-lin="1" data-fmt="time">0:00</span></p>'))
+    e.append(A(9.8, 15.8, 640, '<div style="height:56px;background:#1a1d22;border-radius:10px;overflow:hidden"><div style="height:56px;background:#f3c34f;transform-origin:left center;transform:scaleX(0)" class="lin" data-t0="10.2" data-t1="13.6"></div></div>'))
+    e.append(A(9.8, 15.8, 730, '<p class="b"><span class="mono" style="font-weight:700"><span class="cnt" data-from="0" data-to="500" data-t0="10.2" data-t1="13.6" data-lin="1">0</span> m</span> <span class="muted">/ 500 m</span></p>'))
+    e.append(A(11.0, 15.8, 900, '<div class="card2"><p class="rk" style="margin:0">LE REPÈRE</p><p class="b" style="margin-top:8px;font-weight:600">Regarde ton allure au 500 m sur l\'écran : 2:00 du début à la fin.</p></div>'))
+    e.append(A(16.0, None, 300, '<h2 class="tc">Ton temps ?</h2>'))
+    e.append(A(16.4, None, 560, '<p class="b">Dis-le en commentaire.</p>'))
+    e.append(A(17.0, None, 760, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme :<br>qui fait le meilleur temps ?</p>'))
+    return ''.join(e), 20.6, []
+
+def wod_noel():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">WOD de Noël · For Time</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px"><span class="ch">364 reps</span><br>avant Noël.<br>Tu finis ?</h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Le WOD des 12 jours.</p>'))
+    e.append(A(3.8, 9.8, 260, '<h2 class="ts">La règle</h2>'))
+    rules = [('R1', '1 rep du mouvement 1'), ('R2', '2 reps du mouvement 2, puis 1 du mouvement 1'),
+             ('+1', 'Chaque round ajoute un mouvement'), ('R12', 'De 12 reps jusqu\'à 1 : c\'est fini')]
+    for k, (l, txt) in enumerate(rules):
+        e.append(A(4.2 + k * 0.7, 9.8, 440 + k * 170, f'<div class="step2"><span class="mono ch" style="font-size:48px;font-weight:700;width:130px;flex:none">{l}</span><span class="b">{txt}</span></div>'))
+    moves = ['Power clean', 'Toes-to-bar', 'Burpees', 'KB swings', 'Push-ups', 'Box jumps',
+             'Wall balls', 'Sit-ups', 'Lunges', 'Air squats', 'Pull-ups', 'Cal rameur']
+    e.append(A(10.0, 16.6, 260, '<h2 class="ts">Les 12</h2>'))
+    for r in range(6):
+        cells = ''.join(f'<div style="flex:1;display:flex;gap:18px;align-items:baseline"><span class="mono ch" style="font-size:36px;font-weight:700;width:60px">{2*r+c+1}</span><span style="font-size:42px;font-weight:600">{moves[2*r+c]}</span></div>' for c in range(2))
+        e.append(A(10.3 + r * 0.4, 16.6, 420 + r * 104, f'<div style="display:flex;gap:24px;padding:22px 0;border-top:2px solid #2a2e35">{cells}</div>'))
+    e.append(A(12.8, 16.6, 1080, '<p class="b muted" style="font-size:44px;line-height:58px">Charges légères. Ton score : ton temps.</p>'))
+    e.append(A(16.8, None, 300, '<h2 class="tc">Seul ou<br>à deux ?</h2>'))
+    e.append(A(17.2, None, 740, '<p class="b">Scaled : mouvements simplifiés, charges plus légères.</p>'))
+    e.append(A(17.8, None, 980, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme :<br>vous le faites ensemble ?</p>'))
+    return ''.join(e), 21.6, []
+
+REELS = {'32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
+         '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
          '25-squat-3-versions': squat_3, '24-profils-box': profils_box, '23-double-unders': double_unders, '22-death-by': death_by, '10-fran': fran, '11-rpe': rpe, '12-hollow': hollow,
          '13-cindy': cindy, '14-quiz-benchmarks': quiz, '15-sac-de-box': sac, '16-mythes': mythes,
          '17-a-ou-b-burpees': ab_burpees, '18-defi-binome': defi_binome, '20-no-rep': no_rep, '21-apres-wod': apres_wod}
