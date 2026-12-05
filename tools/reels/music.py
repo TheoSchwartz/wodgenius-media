@@ -1,6 +1,6 @@
 """Musiques maison WOD Genius, une ambiance par Reel (libres de droits, synthétisées ici).
 Usage : python3 music.py <style> sortie.wav [duree]
-Styles : lofi (88 BPM, RPE), house (120 BPM, Hollow), synthwave, trap, boombap, phonk, phonk118, garage (126 BPM), plus les variantes house122, synthwave104, phonk112, garage122. La boucle électro 128 BPM (Fran) est dans loop.py.
+Styles : lofi (88 BPM, RPE), house (120 BPM, Hollow), synthwave, trap, boombap, phonk, phonk118, garage (126 BPM), plus les variantes house122, synthwave104, phonk112, garage122, house118. Phonk : jugé insupportable par Théo (Reels 25 et 32), à éviter. La boucle électro 128 BPM (Fran) est dans loop.py.
 """
 import sys, wave
 import numpy as np
@@ -383,7 +383,11 @@ def garage122(path, dur, cue=3.8):
     """Variante UK garage : 122 BPM, ré bémol mineur (Reel 35)."""
     return garage(path, dur, cue, bpm=122, tr=3)
 
-STYLES = {'phonk112': phonk112, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'phonk': phonk, 'phonk118': phonk118, 'garage': garage}
+def house118(path, dur, start=3.8, cta=18.4):
+    """Variante house douce : 118 BPM, do mineur (Reel 32, à la place du phonk 112 jugé insupportable par Théo)."""
+    return house(path, dur, start, cta, bpm=118, tr=-4)
+
+STYLES = {'house118': house118, 'phonk112': phonk112, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'phonk': phonk, 'phonk118': phonk118, 'garage': garage}
 if __name__ == '__main__':
     style, out = sys.argv[1], sys.argv[2]
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else 13.5
