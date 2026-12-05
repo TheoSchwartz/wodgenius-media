@@ -387,7 +387,8 @@ def house118(path, dur, start=3.8, cta=18.4):
     """Variante house douce : 118 BPM, do mineur (Reel 32, à la place du phonk 112 jugé insupportable par Théo)."""
     return house(path, dur, start, cta, bpm=118, tr=-4)
 
-STYLES = {'house118': house118, 'phonk112': phonk112, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'phonk': phonk, 'phonk118': phonk118, 'garage': garage}
+# Phonk exclu par Théo le 5 déc. 2026 (« insupportable ») : phonk, phonk118 et phonk112 ne sont plus proposés.
+STYLES = {'house118': house118, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'garage': garage}
 if __name__ == '__main__':
     style, out = sys.argv[1], sys.argv[2]
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else 13.5
