@@ -62,6 +62,7 @@ function frame(t){
     const v = a + (b - a) * (e.dataset.lin ? p : ease(p));
     const f = e.dataset.fmt;
     if (f === 'time') { const s = Math.floor(v); e.textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+    else if (f === 'ceil') e.textContent = Math.ceil(v - 1e-6);
     else if (f === 'half') { const r = Math.round(v*2)/2; e.textContent = String(r).replace('.', ','); }
     else e.textContent = Math.round(v);
   }
@@ -683,7 +684,41 @@ def wod_noel():
     e.append(A(17.8, None, 980, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme :<br>vous le faites ensemble ?</p>'))
     return ''.join(e), 21.6, []
 
-REELS = {'32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
+# ---------------- Reels « Fais-le avec moi » (chrono à suivre en direct) ----------------
+def suivi_3min():
+    """Mini-Tabata de 3 min sans matériel : 6 rounds de 20 s d'effort, 10 s de repos."""
+    e = []
+    moves = ['Air squats', 'Push-ups', 'Mountain climbers', 'Air squats', 'Push-ups', 'Mountain climbers']
+    T0 = 5.0                                   # départ du premier round
+    # accroche (visible dès 0 s) + compte à rebours de départ
+    e.append(A(H0, T0, 260, '<span class="tag">Fais-le avec moi</span>'))
+    e.append(A(H0, T0, 400, '<h1 class="tc" style="font-size:170px;line-height:196px"><span class="ch">3 minutes</span><br>chrono<br>en main</h1>'))
+    e.append(A(H0, T0, 1030, '<p class="b muted" style="font-size:56px;line-height:72px">Aucun matériel. 6 rounds.</p>'))
+    e.append(A(1.8, T0, 1180, f'<p class="mono" style="font-size:44px;font-weight:700;margin:0">DÉPART DANS <span class="cnt ch" data-from="3.2" data-to="0" data-t0="1.8" data-t1="{T0}" data-lin="1" data-fmt="ceil">3</span></p>'))
+    t = T0
+    for k, mv in enumerate(moves):
+        w0, w1 = t, t + 20
+        e.append(A(w0, w1, 260, f'<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">ROUND {k+1}/6 · EFFORT</p>'))
+        e.append(A(w0, w1, 340, f'<h2 class="ts" style="font-size:120px;line-height:136px">{mv}</h2>'))
+        e.append(A(w0, w1, 560, f'<p class="hero" style="font-size:460px;line-height:460px"><span class="cnt" data-from="20" data-to="0" data-t0="{w0}" data-t1="{w1}" data-lin="1" data-fmt="ceil">20</span></p>'))
+        e.append(A(w0, w1, 1060, '<p class="b muted" style="font-size:48px;line-height:62px">Un max de reps propres.</p>'))
+        t = w1
+        if k < 5:
+            r0, r1 = t, t + 10
+            e.append(A(r0, r1, 260, '<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">REPOS</p>'))
+            e.append(A(r0, r1, 560, f'<p class="hero" style="font-size:460px;line-height:460px;color:#5e646c"><span class="cnt" data-from="10" data-to="0" data-t0="{r0}" data-t1="{r1}" data-lin="1" data-fmt="ceil">10</span></p>'))
+            e.append(A(r0, r1, 1060, f'<p class="b" style="font-size:52px;line-height:66px">Ensuite : <span style="font-weight:700">{moves[k+1]}</span></p>'))
+            t = r1
+    # barre de progression globale, toujours visible pendant le WOD
+    e.append(A(T0 - 0.4, t, 1240, f'<div style="height:16px;background:#1a1d22;border-radius:8px;overflow:hidden"><div class="lin" data-t0="{T0}" data-t1="{t}" style="height:16px;background:#f3c34f;transform-origin:left center;transform:scaleX(0)"></div></div>'))
+    end = t
+    e.append(A(end, None, 300, '<h2 class="tc">Fini !</h2>'))
+    e.append(A(end + 0.4, None, 560, '<p class="b" style="font-size:60px;line-height:78px">Combien de reps au total ? Dis-le en commentaire.</p>'))
+    e.append(A(end + 1.0, None, 860, '<p class="b muted" style="font-size:46px;line-height:60px">Scaled : push-ups sur les genoux, squats jusqu\'à une chaise.</p>'))
+    e.append(A(end + 1.6, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Enregistre-le pour demain</p>'))
+    return ''.join(e), end + 4.5, []
+
+REELS = {'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
          '25-squat-3-versions': squat_3, '24-profils-box': profils_box, '23-double-unders': double_unders, '22-death-by': death_by, '10-fran': fran, '11-rpe': rpe, '12-hollow': hollow,
          '13-cindy': cindy, '14-quiz-benchmarks': quiz, '15-sac-de-box': sac, '16-mythes': mythes,
