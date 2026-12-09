@@ -81,6 +81,7 @@ function frame(t){
     const p = ease((t - +e.dataset.t0) / 0.6);
     e.style.transform = `scaleX(${p.toFixed(3)})`;
   }
+  if (window.scene) window.scene(t);
 }
 """
 
@@ -718,7 +719,89 @@ def suivi_3min():
     e.append(A(end + 1.6, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Enregistre-le pour demain</p>'))
     return ''.join(e), end + 4.5, []
 
-REELS = {'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
+# ---------------- Reels « Mécanique » (mannequin 2D animé, affichage façon tableau de bord) ----------------
+MECA_JS = r"""
+<svg id="fig" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<script>
+(function(){
+const S=405, AX=470, AY=1440, R=0.22, k=S/340;
+const X=x=>AX+x*S, Y=y=>AY-y*S;
+const ease=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x);};
+const lerp=(a,b,u)=>a+(b-a)*u, rad=d=>d*Math.PI/180;
+function pose(t){
+  if(t<3.6) return {p:0,r:0};
+  if(t<8.0) return {p:0.35*ease((t-3.9)/2.0), r:ease((t-3.7)/0.8)};
+  if(t<12.2) return {p:0,r:0};
+  if(t<16.4) return {p:0.25*ease((t-12.8)/1.6),r:0};
+  if(t<20.4) return {p:ease((t-16.8)/2.2),r:0};
+  return {p:1,r:0};
+}
+function win(t,a,b){return Math.min(ease((t-a)/0.3),1-ease((t-(b-0.3))/0.3));}
+window.scene=function(t){
+  const {p,r}=pose(t);
+  const a1=rad(lerp(15,0,p)), a2=rad(lerp(72,0,p)), a3=rad(lerp(63,0,p)+10*r);
+  const A=[0,0.06], K=[A[0]+0.45*Math.sin(a1),A[1]+0.45*Math.cos(a1)];
+  const H=[K[0]-0.45*Math.sin(a2),K[1]+0.45*Math.cos(a2)];
+  const d=[Math.sin(a3),Math.cos(a3)], Sh=[H[0]+0.55*d[0],H[1]+0.55*d[1]];
+  const perp=[-d[1],d[0]], M=[(H[0]+Sh[0])/2+perp[0]*0.16*r,(H[1]+Sh[1])/2+perp[1]*0.16*r];
+  const ha=a3*0.8+rad(25)*r, He=[Sh[0]+0.15*Math.sin(ha),Sh[1]+0.15*Math.cos(ha)];
+  const B=[lerp(0.10,0.06,p),Math.max(R,Sh[1]-0.66)];
+  const P=v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1);
+  const seg=(a,b,w,c)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const torso=(w,c)=>`<path d="M${P(H)} Q${P(M)} ${P(Sh)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const foot=c=>`<path d="M${P([-0.07,0])} L${P([0.25,0])} L${P([0.02,0.09])} Z" fill="${c}" stroke="${c}" stroke-width="18" stroke-linejoin="round"/>`;
+  const body=(o,c)=>foot(c)+seg(A,K,34*k+o,c)+seg(K,H,46*k+o,c)+torso(56*k+o,c)+`<circle cx="${X(He[0])}" cy="${Y(He[1])}" r="${32*k+o/2}" fill="${c}"/>`+seg(Sh,B,24*k+o,c);
+  let s='';
+  s+=`<line x1="96" y1="${Y(0)+2}" x2="984" y2="${Y(0)+2}" stroke="#2a2e35" stroke-width="4"/>`;
+  s+=body(8,'#9ba1a8')+body(0,'#1d2026');
+  // dos : rond (piège) ou plat (repère 02)
+  const back=[H[0]+perp[0]*0.085,H[1]+perp[1]*0.085], backS=[Sh[0]+perp[0]*0.085,Sh[1]+perp[1]*0.085], backM=[M[0]+perp[0]*0.085,M[1]+perp[1]*0.085];
+  const wr=win(t,3.9,8.0)*r, wf=win(t,12.4,16.4);
+  if(wr>0) s+=`<path d="M${P(back)} Q${P(backM)} ${P(backS)}" fill="none" stroke="#f3c34f" stroke-width="9" stroke-linecap="round" opacity="${wr}"/>`;
+  if(wf>0) s+=`<path d="M${P(back)} L${P(backS)}" fill="none" stroke="#f3c34f" stroke-width="9" stroke-linecap="round" opacity="${wf}"/>`;
+  // barre et disques
+  s+=`<circle cx="${X(B[0])}" cy="${Y(B[1])}" r="${R*S}" fill="rgba(14,16,19,.35)" stroke="#f2efe8" stroke-width="7"/>`;
+  s+=`<circle cx="${X(B[0])}" cy="${Y(B[1])}" r="${R*S*0.72}" fill="none" stroke="#5e646c" stroke-width="3"/>`;
+  s+=`<circle cx="${X(B[0])}" cy="${Y(B[1])}" r="9" fill="#f2efe8"/>`;
+  // repère 01 : milieu du pied
+  const wm=win(t,8.2,12.2);
+  if(wm>0) s+=`<g opacity="${wm}"><line x1="${X(0.09)}" y1="${Y(1.75)}" x2="${X(0.09)}" y2="${Y(0)+20}" stroke="#f3c34f" stroke-width="5" stroke-dasharray="18 14"/><text x="${X(0.09)+24}" y="${Y(1.55)}" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#f3c34f">MILIEU DU PIED</text></g>`;
+  // repère 03 : flèches
+  const wa=win(t,16.6,20.4);
+  if(wa>0){ const arr=(x,y)=>`<path d="M${x} ${y+70} L${x} ${y} M${x-22} ${y+24} L${x} ${y} L${x+22} ${y+24}" stroke="#f3c34f" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s+=`<g opacity="${wa}">${arr(X(H[0])-70,Y(H[1])-40)}${arr(X(Sh[0])+70,Y(Sh[1])-40)}<path d="M${X(0.09)} ${Y(0)+12} L${X(0.09)} ${Y(0)+54} M${X(0.09)-18} ${Y(0)+34} L${X(0.09)} ${Y(0)+54} L${X(0.09)+18} ${Y(0)+34}" stroke="#f3c34f" stroke-width="6" fill="none" stroke-linecap="round"/></g>`; }
+  document.getElementById('fig').innerHTML=s;
+};
+})();
+</script>
+"""
+
+def meca_hud(title, chapters, t_chap, total_end):
+    """En-tête : titre, « MÉCANIQUE », barres de chapitres (la barre active passe en jaune), charge."""
+    e = [A(H0, None, 210, f'<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="tc" style="font-size:72px;line-height:80px">{title}</span>'
+                          '<span class="mono muted" style="font-size:30px;font-weight:700;letter-spacing:.12em">MÉCANIQUE</span></div>')]
+    cells = []
+    for k, (lab, (a, b)) in enumerate(zip(chapters, t_chap)):
+        cells.append(f'<div style="flex:1"><div style="height:8px;background:#2a2e35;border-radius:4px;overflow:hidden">'
+                     f'<div class="lin" data-t0="{a}" data-t1="{b}" style="height:8px;background:#f3c34f;transform-origin:left center;transform:scaleX(0)"></div></div>'
+                     f'<p class="mono" style="font-size:24px;color:#9ba1a8;margin:10px 0 0;letter-spacing:.06em">{lab}</p></div>')
+    e.append(A(H0, None, 300, '<div style="display:flex;gap:14px">' + ''.join(cells) + '</div>'))
+    return e
+
+def meca_deadlift():
+    e = meca_hud('Deadlift', ['PIÈGE', '01', '02', '03'], [(3.6, 8.0), (8.0, 12.2), (12.2, 16.4), (16.4, 20.4)], 23.3)
+    cap = lambda a, b, big, small='': A(a, b, 390, f'<h2 class="tc" style="font-size:92px;line-height:104px">{big}</h2>'
+                                              + (f'<p class="b muted" style="font-size:44px;line-height:56px;margin-top:10px">{small}</p>' if small else ''))
+    e.append(cap(H0, 3.5, 'Ton deadlift :<br><span class="ch">1 piège</span>, 3 repères'))
+    e.append(cap(3.7, 8.0, 'Piège : le dos<br>s\'arrondit', 'Tu perds ta position, la barre s\'éloigne.'))
+    e.append(cap(8.1, 12.2, '01 · Barre au-dessus<br>du milieu du pied'))
+    e.append(cap(12.3, 16.4, '02 · Dos plat,<br>poitrine sortie'))
+    e.append(cap(16.5, 20.4, '03 · Pousse le sol,<br>finis debout'))
+    e.append(A(20.5, None, 390, '<h2 class="tc" style="font-size:92px;line-height:104px">Ton binôme<br>arrondit le dos ?</h2>'))
+    e.append(A(20.9, None, 640, '<p class="mono ch" style="font-size:42px;line-height:56px;font-weight:700;margin:0">Envoie-le-lui.</p>'))
+    return MECA_JS + ''.join(e), 23.4, []
+
+REELS = {'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
          '25-squat-3-versions': squat_3, '24-profils-box': profils_box, '23-double-unders': double_unders, '22-death-by': death_by, '10-fran': fran, '11-rpe': rpe, '12-hollow': hollow,
          '13-cindy': cindy, '14-quiz-benchmarks': quiz, '15-sac-de-box': sac, '16-mythes': mythes,
