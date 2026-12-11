@@ -268,11 +268,11 @@ def trap(path, dur, cue=3.4):
     delay(m, beat * 0.5, 0.3, 0.18)
     m.render(path, 1.0); return 72
 
-def boombap(path, dur, cue=3.4):
-    """Boom-bap 94 BPM, ré mineur : piano jazzy, contrebasse, batterie qui balance."""
-    beat, bar, pre, m, nb = _grid(dur, 94, cue)
-    chords = [[-19, -16, -12, -7], [-14, -10, -7, -3], [-21, -17, -14, -10], [-12, -9, -5, 0]]   # Dm9, G7, Cmaj7, A7-ish
-    roots = [note(-31 - 12), note(-26 - 12), note(-33 - 12), note(-24 - 12)]
+def boombap(path, dur, cue=3.4, bpm=94, tr=0):
+    """Boom-bap 94 BPM, ré mineur : piano jazzy, contrebasse, batterie qui balance. bpm et tr pour une variante."""
+    beat, bar, pre, m, nb = _grid(dur, bpm, cue)
+    chords = [[n + tr for n in c] for c in [[-19, -16, -12, -7], [-14, -10, -7, -3], [-21, -17, -14, -10], [-12, -9, -5, 0]]]   # Dm9, G7, Cmaj7, A7-ish
+    roots = [note(-31 - 12 + tr), note(-26 - 12 + tr), note(-33 - 12 + tr), note(-24 - 12 + tr)]
     sw = beat / 2 * 0.16
     for b in range(nb):
         t0 = b * bar - pre; c = b % 4; full = t0 >= cue - 0.01
@@ -291,7 +291,7 @@ def boombap(path, dur, cue=3.4):
     n = m.n; crackle = np.zeros(n); idx = rng.integers(0, n, size=int((dur + pre) * 10)); crackle[idx] = rng.uniform(-1, 1, len(idx))
     c = hp(crackle, 1500) * 0.08; m.L += c; m.R += np.roll(c, 97)
     m.L = lp(m.L, 9000); m.R = lp(m.R, 9000)
-    m.render(path, 1.0); return 94
+    m.render(path, 1.0); return bpm
 
 def cowbell(f, d=0.22):
     t = tt(d)
@@ -387,8 +387,20 @@ def house118(path, dur, start=3.8, cta=18.4):
     """Variante house douce : 118 BPM, do mineur (Reel 32, à la place du phonk 112 jugé insupportable par Théo)."""
     return house(path, dur, start, cta, bpm=118, tr=-4)
 
+def synthwave112(path, dur, cue=3.8):
+    """Variante synthwave : 112 BPM, mi mineur (Reel 45)."""
+    return synthwave(path, dur, cue, bpm=112, tr=7)
+
+def house124(path, dur, start=3.8, cta=18.8):
+    """Variante house : 124 BPM, sol mineur (Reel 48)."""
+    return house(path, dur, start, cta, bpm=124, tr=-2)
+
+def boombap96(path, dur, cue=3.8):
+    """Variante boom-bap : 96 BPM, mi mineur (Reel 49)."""
+    return boombap(path, dur, cue, bpm=96, tr=2)
+
 # Phonk exclu par Théo le 5 déc. 2026 (« insupportable ») : phonk, phonk118 et phonk112 ne sont plus proposés.
-STYLES = {'house118': house118, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'garage': garage}
+STYLES = {'synthwave112': synthwave112, 'house124': house124, 'boombap96': boombap96, 'house118': house118, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'garage': garage}
 if __name__ == '__main__':
     style, out = sys.argv[1], sys.argv[2]
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else 13.5

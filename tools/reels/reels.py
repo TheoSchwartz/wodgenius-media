@@ -801,7 +801,95 @@ def meca_deadlift():
     e.append(A(20.9, None, 640, '<p class="mono ch" style="font-size:42px;line-height:56px;font-weight:700;margin:0">Envoie-le-lui.</p>'))
     return MECA_JS + ''.join(e), 23.4, []
 
-REELS = {'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
+# ---------------- Lot du 23 au 29 décembre ----------------
+def traduit(label, tag, titre, sous, lines, fin1, fin2, fin3):
+    """Format « phrases traduites » (meilleur taux d'envoi au bilan du 12 déc.)."""
+    e = []
+    e.append(A(H0, 3.6, 260, f'<span class="tag">{tag}</span>'))
+    e.append(A(H0, 3.6, 400, f'<h1 class="tc" style="font-size:150px;line-height:178px">{titre}</h1>'))
+    e.append(A(H0, 3.6, 980, f'<p class="b muted" style="font-size:56px;line-height:72px">{sous}</p>'))
+    for k, (said, real) in enumerate(lines):
+        t0 = 3.8 + k * 3.7; t1 = t0 + 3.6
+        e.append(A(t0, t1, 260, f'<p class="hero" style="font-size:200px;line-height:210px">{k+1}</p>'))
+        e.append(A(t0, t1, 500, f'<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">{label}</p>'))
+        e.append(A(t0 + 0.2, t1, 580, f'<p class="b" style="font-size:72px;line-height:90px;font-weight:600">{said}</p>'))
+        e.append(A(t0 + 1.0, t1, 880, '<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">TRADUCTION</p>'))
+        e.append(A(t0 + 1.0, t1, 960, f'<h2 class="ts" style="font-size:96px;line-height:116px">{real}</h2>'))
+    e.append(A(18.8, None, 300, f'<h2 class="tc">{fin1}</h2>'))
+    e.append(A(19.2, None, 740, f'<p class="b">{fin2}</p>'))
+    e.append(A(19.8, None, 960, f'<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">{fin3}</p>'))
+    return ''.join(e), 22.4, []
+
+def athlete_traduit():
+    return traduit('TU DIS', 'Vie de box · Traduction', '<span class="ch">4 phrases</span><br>d\'athlète,<br>traduites',
+                   'Tu en as dit au moins une.',
+                   [('« Je pars tranquille. »', 'Je sprinte jusqu\'à la 2e minute.'),
+                    ('« Je l\'ai fait presque RX. »', 'Je l\'ai fait scaled.'),
+                    ('« J\'ai mal dormi. »', 'Mon excuse est prête avant le WOD.'),
+                    ('« Allez, dernier tour ! »', 'Il en reste deux.')],
+                   'Il en<br>manque ?', 'Ta phrase préférée, en commentaire.',
+                   'Envoie-le à ton binôme :<br>il se reconnaîtra')
+
+def tableau_traduit():
+    return traduit('LE TABLEAU DIT', 'WOD du jour · Traduction', '<span class="ch">4 lignes</span><br>du tableau,<br>traduites',
+                   'Lis bien avant le « go ».',
+                   [('« Time cap : 20 min »', 'Personne ne finit avant 19:50.'),
+                    ('« Charge au choix »', 'Le coach va te dire d\'en rajouter.'),
+                    ('« Partner WOD »', 'Ton binôme fera les reps difficiles.'),
+                    ('« Échauffement léger »', 'Tu transpires déjà.')],
+                   'Il en<br>manque ?', 'Ta ligne de tableau préférée, en commentaire.',
+                   'Envoie-le à ton<br>partenaire de box')
+
+def wod_fetes(hook):
+    """Reel manuel d'essai A/B : seule l'accroche (0 à 3,6 s) change."""
+    e = []
+    if hook == 'a':   # chiffre
+        e.append(A(H0, 3.6, 260, '<span class="tag">WOD à faire · AMRAP</span>'))
+        e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px"><span class="ch">0 matériel</span><br>12 minutes.<br>Combien<br>de tours ?</h1>'))
+        e.append(A(H0, 3.6, 1160, '<p class="b muted" style="font-size:56px;line-height:72px">Le WOD des fêtes.</p>'))
+    else:             # défi / tension
+        e.append(A(H0, 3.6, 260, '<span class="tag">WOD à faire · AMRAP</span>'))
+        e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px">Pas de box<br>pendant<br>les fêtes ?<br><span class="ch">Zéro excuse</span></h1>'))
+        e.append(A(H0, 3.6, 1160, '<p class="b muted" style="font-size:56px;line-height:72px">12 minutes, dans ton salon.</p>'))
+    e.append(A(3.8, 10.2, 260, '<h2 class="ts">AMRAP 12 min</h2>'))
+    e.append(A(3.8, 10.2, 400, '<p class="mono muted" style="font-size:36px;font-weight:700;margin:0">LE PLUS DE TOURS POSSIBLE</p>'))
+    moves = [('12', 'Air squats'), ('9', 'Push-ups'), ('6', 'Burpees'), ('20', 'Mountain climbers')]
+    for k, (n, mv) in enumerate(moves):
+        e.append(A(4.3 + k * 0.7, 10.2, 500 + k * 170, f'<div class="step2"><span class="mono ch" style="font-size:64px;font-weight:700;width:130px;flex:none">{n}</span><span class="b" style="font-size:60px;font-weight:600">{mv}</span></div>'))
+    e.append(A(10.4, 15.8, 260, '<p class="mono muted" style="font-size:36px;font-weight:700;margin:0">LE CHRONO · EN ACCÉLÉRÉ</p>'))
+    e.append(A(10.4, 15.8, 340, '<p class="hero" style="font-size:240px;line-height:250px"><span class="cnt" data-from="720" data-to="0" data-t0="10.8" data-t1="13.8" data-lin="1" data-fmt="time">12:00</span></p>'))
+    e.append(A(11.0, 15.8, 660, '<div class="card2"><p class="rk" style="margin:0">SCALED</p><p class="b" style="margin-top:8px;font-weight:600">Push-ups sur les genoux, burpees sans saut.</p></div>'))
+    e.append(A(11.6, 15.8, 960, '<div class="card2"><p class="rk" style="margin:0">LE REPÈRE</p><p class="b" style="margin-top:8px;font-weight:600">Un rythme que tu tiens 12 minutes.</p></div>'))
+    e.append(A(16.0, None, 300, '<h2 class="tc">Combien<br>de tours ?</h2>'))
+    e.append(A(16.4, None, 740, '<p class="b">Ton score en commentaire, RX ou scaled.</p>'))
+    e.append(A(17.0, None, 960, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à ton binôme :<br>vous le faites à distance ?</p>'))
+    return ''.join(e), 20.6, []
+
+def pauses():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Pacing · AMRAP</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px">Tu perds<br><span class="ch">3 minutes</span><br>sans bouger</h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Dans un AMRAP de 12 min.</p>'))
+    e.append(A(3.8, 10.4, 260, '<p class="mono muted" style="font-size:34px;font-weight:700;margin:0">EXEMPLE ILLUSTRATIF · AMRAP 12 MIN</p>'))
+    e.append(A(3.8, 10.4, 340, '<h2 class="ts">Où passe<br>ton chrono</h2>'))
+    e.append(A(4.4, 10.4, 640, '<p class="b" style="font-weight:600">En mouvement</p>'))
+    e.append(A(4.4, 10.4, 720, '<div style="display:flex;align-items:center;gap:24px"><div class="bar grow" data-t0="4.6" style="width:620px;background:#5e646c"></div><span class="mono" style="font-size:52px;font-weight:700"><span class="cnt" data-from="0" data-to="540" data-t0="4.6" data-t1="5.6" data-fmt="time">0:00</span></span></div>'))
+    e.append(A(5.6, 10.4, 860, '<p class="b" style="font-weight:600">À l\'arrêt</p>'))
+    e.append(A(5.6, 10.4, 940, '<div style="display:flex;align-items:center;gap:24px"><div class="bar grow" data-t0="5.8" style="width:207px;background:#f3c34f"></div><span class="mono ch" style="font-size:52px;font-weight:700"><span class="cnt" data-from="0" data-to="180" data-t0="5.8" data-t1="6.8" data-fmt="time">0:00</span></span></div>'))
+    e.append(A(7.0, 10.4, 1100, '<p class="b muted" style="font-size:44px;line-height:58px">Soit 1 minute sur 4.</p>'))
+    e.append(A(10.6, 15.8, 260, '<h2 class="ts">Où elles<br>partent</h2>'))
+    items = ['Mains sur les genoux avant de reprendre', 'Craie entre chaque tour', 'Lire le tableau en plein WOD', 'Barre posée « juste 5 secondes »']
+    for k, it in enumerate(items):
+        e.append(A(11.0 + k * 0.6, 15.8, 560 + k * 170, f'<div class="step2"><span class="mono ch" style="font-size:48px;font-weight:700;width:70px;flex:none">{k+1}</span><span class="b">{it}</span></div>'))
+    e.append(A(16.0, None, 300, '<p class="mono ch" style="font-size:44px;font-weight:700;margin:0">LE REPÈRE</p>'))
+    e.append(A(16.2, None, 400, '<h2 class="tc" style="font-size:130px;line-height:156px">5 respirations,<br>puis tu<br>repars</h2>'))
+    e.append(A(16.8, None, 940, '<p class="b">Des pauses courtes et prévues.</p>'))
+    e.append(A(17.4, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>se craie à chaque tour</p>'))
+    return ''.join(e), 20.6, []
+
+REELS = {'45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
+         '48-tableau-traduit': tableau_traduit, '49-pauses': pauses,
+         'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
          '25-squat-3-versions': squat_3, '24-profils-box': profils_box, '23-double-unders': double_unders, '22-death-by': death_by, '10-fran': fran, '11-rpe': rpe, '12-hollow': hollow,
          '13-cindy': cindy, '14-quiz-benchmarks': quiz, '15-sac-de-box': sac, '16-mythes': mythes,
