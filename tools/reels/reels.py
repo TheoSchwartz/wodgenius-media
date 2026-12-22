@@ -23,13 +23,14 @@ html,body{margin:0;background:#0e1013}
 .tag{display:inline-flex;align-items:center;height:64px;padding:0 32px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#f3c34f;color:#0e1013}
 .tag.ol{background:transparent;border:3px solid #f3c34f;color:#f3c34f;height:58px}
 .mono{font-family:'JetBrains Mono',monospace}
-.ch{color:#f3c34f}.muted{color:#9ba1a8}
+.ch{color:#f3c34f}.muted{color:#c4c8cd}
 .tc{font-family:Anton,sans-serif;font-size:170px;line-height:200px;text-transform:uppercase;margin:0}
 .ts{font-family:Anton,sans-serif;font-size:110px;line-height:132px;text-transform:uppercase;margin:0}
 .hero{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:-.04em;color:#f3c34f;margin:0}
-.b{font-size:50px;line-height:66px;margin:0}
+.b{font-size:50px;line-height:66px;font-weight:600;margin:0}
+/* Lisibilité après recompression d'Instagram (22 déc. 2026) : texte courant en 600, gris éclairci. */
 .row{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-top:2px solid #2a2e35;font-size:48px;line-height:58px}
-.rk{font-family:'JetBrains Mono',monospace;font-size:32px;color:#9ba1a8}
+.rk{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:600;color:#c4c8cd}
 .brand{position:absolute;left:96px;top:262px;display:inline-flex;align-items:center;gap:20px;font-family:'JetBrains Mono',monospace;font-size:34px;line-height:40px;font-weight:600;color:#9ba1a8}
 .brand svg{width:48px;height:78px;display:block;transform:translateY(-15px)}
 .brand .acc{fill:#f3c34f}.brand .accs{stroke:#f3c34f}
