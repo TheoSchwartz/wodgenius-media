@@ -938,16 +938,21 @@ def main():
                     pg.evaluate(f'frame({t})'); el.screenshot(path=str(out / f'{slug}-t{t}.png'))
                 continue
             # couverture
-            pg.evaluate('frame(2.0)'); el.screenshot(path=str(out / f'{slug}-cover.jpg'), type='jpeg', quality=92)
+            pg.evaluate('frame(2.0)'); el.screenshot(path=str(out / f'{slug}-cover.jpg'), type='jpeg', quality=97)
             wav = out / f'.{slug}.wav'; audio(wav, dur, sounds)
             tmp = out / f'.{slug}.tmp.mp4'
-            ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
-                                   '-i', str(wav), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+            # Export haute qualité (22 déc. 2026) : images PNG sans perte, couleurs BT.709 balisées,
+            # x264 très peu compressé et une image clé par seconde, pour que la recompression
+            # d'Instagram parte d'une source propre (avant : JPEG + CRF 18, environ 0,3 Mb/s).
+            ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'png', '-i', '-',
+                                   '-i', str(wav), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+                                   '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '10', '-g', str(FPS),
+                                   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
                                    '-r', str(FPS), '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-shortest', '-movflags', '+faststart', str(tmp)],
                                   stdin=subprocess.PIPE)
             for i in range(int(dur * FPS)):
                 pg.evaluate(f'frame({i / FPS})')
-                ff.stdin.write(el.screenshot(type='jpeg', quality=95))
+                ff.stdin.write(el.screenshot(type='png'))
             ff.stdin.close()
             if ff.wait() == 0:
                 tmp.rename(out / f'{slug}-reel.mp4')
