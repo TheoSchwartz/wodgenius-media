@@ -399,8 +399,12 @@ def boombap96(path, dur, cue=3.8):
     """Variante boom-bap : 96 BPM, mi mineur (Reel 49)."""
     return boombap(path, dur, cue, bpm=96, tr=2)
 
+def boombap90(path, dur, cue=3.8):
+    """Variante boom-bap : 90 BPM, la mineur (Reel 55)."""
+    return boombap(path, dur, cue, bpm=90, tr=-3)
+
 # Phonk exclu par Théo le 5 déc. 2026 (« insupportable ») : phonk, phonk118 et phonk112 ne sont plus proposés.
-STYLES = {'synthwave112': synthwave112, 'house124': house124, 'boombap96': boombap96, 'house118': house118, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'garage': garage}
+STYLES = {'boombap90': boombap90, 'synthwave112': synthwave112, 'house124': house124, 'boombap96': boombap96, 'house118': house118, 'garage122': garage122, 'house122': house122, 'synthwave104': synthwave104, 'lofi': lofi, 'house': house, 'synthwave': synthwave, 'funk': funk, 'trap': trap, 'boombap': boombap, 'garage': garage}
 if __name__ == '__main__':
     style, out = sys.argv[1], sys.argv[2]
     dur = float(sys.argv[3]) if len(sys.argv) > 3 else 13.5

@@ -888,7 +888,26 @@ def pauses():
     e.append(A(17.4, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>se craie à chaque tour</p>'))
     return ''.join(e), 20.6, []
 
-REELS = {'45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
+def janvier_box():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Vie de box · Janvier</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px"><span class="ch">4 choses</span><br>vues en box<br>en janvier</h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Dans toutes les box.</p>'))
+    signes = ['Le parking plein à 18&nbsp;h, comme jamais',
+              'Le nouveau qui part à fond au premier tour… et finit au sol',
+              'La queue devant les rameurs avant le WOD',
+              'Février&nbsp;: la moitié de la salle a disparu']
+    for k, txt in enumerate(signes):
+        t0 = 3.8 + k * 2.9; t1 = t0 + 2.8
+        e.append(A(t0, t1, 260, f'<p class="hero" style="font-size:200px;line-height:210px">{k+1}</p>'))
+        e.append(A(t0 + 0.3, t1, 520, f'<p class="b" style="font-size:78px;line-height:98px;font-weight:600">{txt}</p>'))
+    e.append(A(15.6, None, 300, '<h2 class="tc" style="font-size:130px;line-height:156px">Toi, tu tiens<br>jusqu’en<br>mars&nbsp;?</h2>'))
+    e.append(A(16.0, None, 820, '<p class="b">Régulier bat motivé.</p>'))
+    e.append(A(16.0, None, 920, '<p class="b muted" style="font-size:48px;line-height:62px">Dis-le en commentaire.</p>'))
+    e.append(A(16.6, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>a repris le 2 janvier</p>'))
+    return ''.join(e), 20.2, []
+
+REELS = {'55-janvier-box': janvier_box, '45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
          '48-tableau-traduit': tableau_traduit, '49-pauses': pauses,
          'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
