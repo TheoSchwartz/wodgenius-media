@@ -966,7 +966,27 @@ def froning_2010_v2():
     e.append(A(16.0, None, 1100, '<p class="b muted" style="font-size:44px;line-height:58px">Pour celui qui saute toujours les cordes.</p>'))
     return ''.join(e), 19.0, []
 
-REELS = {'61-v2-froning-2010': froning_2010_v2, '60-wall-balls-100': wall_balls_100, '61-froning-2010': froning_2010, '55-janvier-box': janvier_box, '45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
+def husafell():
+    import base64 as _b
+    pm = _b.b64encode(open('/tmp/fnt/fontsource-permanent-marker-6.0.0/package/files/permanent-marker-latin-400-normal.woff2','rb').read()).decode()
+    e = [f'<style>@font-face{{font-family:PM;src:url(data:font/woff2;base64,{pm})}}.pm{{font-family:PM;margin:0}}</style>']
+    e.append(A(H0, 3.6, 260, '<p class="pm ch" style="font-size:250px;line-height:270px">186 kg</p>'))
+    e.append(A(H0, 3.6, 600, '<p class="b" style="font-size:64px;line-height:82px">Une pierre.<br>La porte d’une bergerie.<br>Un test de force.</p>'))
+    e.append(A(3.8, 8.0, 300, '<p class="mono muted" style="font-size:42px;font-weight:700;margin:0">ISLANDE, VERS 1756</p>'))
+    e.append(A(4.0, 8.0, 400, '<p class="b" style="font-size:66px;line-height:86px">Un pasteur construit<br>une bergerie à Húsafell.</p>'))
+    e.append(A(5.2, 8.0, 640, '<p class="pm" style="font-size:96px;line-height:116px">La porte,<br><span class="ch">c’est la pierre.</span></p>'))
+    e.append(A(8.2, 14.2, 260, '<p class="b" style="font-size:56px;line-height:72px">Tu la soulèves, tu la serres<br>contre toi, et tu fais<br>le tour de l’enclos.</p>'))
+    e.append(A(8.4, 14.2, 560, '<svg width="760" height="520" viewBox="0 0 760 520"><path id="pen" d="M380 40 C600 36 720 130 712 260 C704 400 580 484 380 480 C170 476 52 392 48 258 C44 120 170 44 380 40 Z" fill="none" stroke="#c4c8cd" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/><circle id="dot" r="26" fill="#f3c34f" cx="380" cy="40"/><text x="380" y="285" text-anchor="middle" font-family="PM" font-size="86" fill="#f2efe8" id="dist">0 m</text></svg>'))
+    e.append(A(12.0, 14.2, 1110, '<p class="pm ch" style="font-size:84px;line-height:100px">Fullsterkur.</p><p class="b muted" style="font-size:46px;line-height:60px">« Pleinement fort », en islandais.</p>'))
+    e.append(A(14.4, 17.4, 300, '<p class="mono muted" style="font-size:42px;font-weight:700;margin:0">2017</p>'))
+    e.append(A(14.6, 17.4, 400, '<p class="b" style="font-size:66px;line-height:86px">Hafþór Björnsson<br>la porte en ligne droite<br>sur</p><p class="pm ch" style="font-size:220px;line-height:240px">90 m</p>'))
+    e.append(A(17.6, None, 300, '<h2 class="tc" style="font-size:140px;line-height:160px">Et toi ?</h2>'))
+    e.append(A(18.0, None, 520, '<p class="b" style="font-size:60px;line-height:78px">Ton sandbag le plus lourd,<br>tu le portes sur<br>combien de mètres ?</p>'))
+    e.append(A(18.6, None, 820, '<p class="mono ch" style="font-size:44px;font-weight:700;margin:0">Un chiffre en commentaire.</p>'))
+    e.append("""<script>window.scene=function(t){const p=document.getElementById('pen');if(!p)return;const L=p.getTotalLength(),u=Math.min(Math.max((t-9.2)/2.8,0),1),q=p.getPointAtLength(L*u),d=document.getElementById('dot');d.setAttribute('cx',q.x);d.setAttribute('cy',q.y);document.getElementById('dist').textContent=Math.round(34*u)+' m';};</script>""")
+    return ''.join(e), 20.6, []
+
+REELS = {'62-husafell': husafell, '61-v2-froning-2010': froning_2010_v2, '60-wall-balls-100': wall_balls_100, '61-froning-2010': froning_2010, '55-janvier-box': janvier_box, '45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
          '48-tableau-traduit': tableau_traduit, '49-pauses': pauses,
          'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
