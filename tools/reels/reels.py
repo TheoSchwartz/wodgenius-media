@@ -907,7 +907,48 @@ def janvier_box():
     e.append(A(16.6, None, 1080, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>a repris le 2 janvier</p>'))
     return ''.join(e), 20.2, []
 
-REELS = {'55-janvier-box': janvier_box, '45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
+def seg_bar(parts, total=100):
+    cols = ['#f3c34f', '#c4c8cd']
+    blocks = ''.join(f'<div style="flex:{p};height:64px;border-radius:10px;background:{cols[i % 2]};display:flex;align-items:center;justify-content:center;font:700 34px JetBrains Mono,monospace;color:#0e1013">{p}</div>' for i, p in enumerate(parts))
+    return f'<div style="display:flex;gap:10px;width:888px">{blocks}</div>'
+
+def wall_balls_100():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Défi · Wall balls</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:170px;line-height:196px"><span class="ch">100</span><br>wall balls</h1>'))
+    e.append(A(H0, 3.6, 820, '<p class="b muted" style="font-size:56px;line-height:72px">Tu les découpes comment ?</p>'))
+    opts = [('A', 'Tout d\'un coup', [100]), ('B', 'En dégressif', [40, 30, 20, 10]), ('C', '4 séries de 25', [25, 25, 25, 25]), ('D', '10 séries de 10', [10] * 10)]
+    for k, (l, name, parts) in enumerate(opts):
+        y = 300 + k * 270
+        e.append(A(3.8 + k * 1.6, 16.2, y, f'<p class="mono ch" style="margin:0;font-size:44px;font-weight:700">{l} · <span style="color:#f2efe8">{name}</span></p>'))
+        e.append(A(4.1 + k * 1.6, 16.2, y + 80, seg_bar(parts)))
+    e.append(A(10.6, 16.2, 1390, '<p class="b muted" style="font-size:44px;line-height:58px">Pause courte entre les séries : 3 à 5 respirations.</p>'))
+    e.append(A(16.4, None, 300, '<h2 class="tc">Toi,<br>A, B, C<br>ou D ?</h2>'))
+    e.append(A(16.9, None, 1000, '<p class="b">Ta stratégie en commentaire.</p>'))
+    e.append(A(17.5, None, 1130, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>part toujours en A</p>'))
+    return ''.join(e), 21.0, []
+
+def froning_2010():
+    e = []
+    e.append(A(H0, 3.6, 260, '<span class="tag">Histoire · 2010</span>'))
+    e.append(A(H0, 3.6, 400, '<h1 class="tc" style="font-size:150px;line-height:178px">Il perd<br>le titre sur<br><span class="ch">une corde</span></h1>'))
+    e.append(A(H0, 3.6, 980, '<p class="b muted" style="font-size:56px;line-height:72px">Et c’est sa meilleure leçon.</p>'))
+    e.append(A(3.8, 8.0, 300, '<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">GAMES 2010 · DERNIÈRE ÉPREUVE</p>'))
+    e.append(A(4.0, 8.0, 400, '<h2 class="ts">Rich Froning<br>est <span class="ch">en tête</span>.</h2>'))
+    e.append(A(5.2, 8.0, 720, '<p class="b">Il reste des montées de corde.</p>'))
+    e.append(A(8.2, 12.6, 300, '<h2 class="ts">Il grimpe<br><span class="ch">avec les bras</span></h2>'))
+    e.append(A(8.8, 12.6, 600, '<p class="b">Sans bloquer la corde avec les pieds.</p>'))
+    e.append(A(9.6, 12.6, 760, '<p class="b">Il glisse, redescend, recommence.</p>'))
+    e.append(A(10.6, 12.6, 920, '<p class="b muted">12e de l’épreuve. 2e au général.</p>'))
+    e.append(A(12.8, 16.6, 300, '<p class="mono muted" style="font-size:40px;font-weight:700;margin:0">LES ANNÉES SUIVANTES</p>'))
+    e.append(A(13.0, 16.6, 400, '<h2 class="tc" style="font-size:170px;line-height:190px"><span class="ch">4 titres</span><br>d’affilée</h2>'))
+    e.append(A(13.8, 16.6, 820, '<p class="mono" style="font-size:52px;font-weight:700;margin:0">2011 · 2012 · 2013 · 2014</p>'))
+    e.append(A(16.8, None, 300, '<p class="mono ch" style="font-size:44px;font-weight:700;margin:0">LA LEÇON</p>'))
+    e.append(A(17.0, None, 400, '<h2 class="tc" style="font-size:130px;line-height:156px">Ta pire<br>épreuve te dit<br>quoi travailler</h2>'))
+    e.append(A(17.8, None, 940, '<p class="mono ch" style="font-size:44px;line-height:60px;font-weight:700;margin:0">Envoie-le à celui qui<br>évite les cordes</p>'))
+    return ''.join(e), 21.6, []
+
+REELS = {'60-wall-balls-100': wall_balls_100, '61-froning-2010': froning_2010, '55-janvier-box': janvier_box, '45-athlete-traduit': athlete_traduit, '46-wod-fetes-a': lambda: wod_fetes('a'), '46-wod-fetes-b': lambda: wod_fetes('b'),
          '48-tableau-traduit': tableau_traduit, '49-pauses': pauses,
          'meca-deadlift': meca_deadlift, 'suivi-3min': suivi_3min, '32-accro-box': accro_box, '33-tu-preferes': tu_preferes, '35-rameur-500': rameur_500, '36-wod-noel': wod_noel,
          '27-coach-traduit': coach_traduit, '28-trop-vite': trop_vite, '30-tabata-squats': tabata_squats, '31-mythes-2': mythes_2,
